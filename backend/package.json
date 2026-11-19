@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "update:food-catalog": "node scripts/updateFoodCatalog.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",

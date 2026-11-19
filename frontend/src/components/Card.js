@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useDispatchCart, useCart } from "./ContextReducer";
 import { useNavigate } from 'react-router-dom'
+import fallbackImage from '../assets/images/food-placeholder.svg'
 
 
 function Card(props) {
@@ -12,6 +13,7 @@ function Card(props) {
     let navigate = useNavigate()
     let options = props.options;
     let priceOptions = Object.keys(options);
+    const foodDescriptionId = `food-description-${props.foodItem._id || props.foodItem.name.replace(/\s+/g, '-')}`;
     //let foodItem = props.foodItems;
     //console.log(priceOptions);
     //let foodItem = props.item;
@@ -72,13 +74,23 @@ function Card(props) {
 
     return (
         <div className="m-2 w-25">
-            <div className="card m-3" style={{ width: "18rem", maxHeight: "360px" }}>
-                <img
-                    src={props.foodItem.img}
-                    className="card-img-top"
-                    alt={props.foodItem.name}
-                    style={{ height: "170px", objectFit: "fill" }}
-                />
+            <div className="card food-card m-3" style={{ width: "18rem", maxHeight: "360px" }}>
+                <div className="food-card-image">
+                    <img
+                        src={props.foodItem.img || fallbackImage}
+                        className="card-img-top"
+                        alt={props.foodItem.name}
+                        aria-describedby={foodDescriptionId}
+                        style={{ height: "170px", objectFit: "cover" }}
+                        onError={(event) => {
+                            event.currentTarget.onerror = null
+                            event.currentTarget.src = fallbackImage
+                        }}
+                    />
+                    <div id={foodDescriptionId} className="food-card-description" role="tooltip">
+                        {props.foodItem.description || `${props.foodItem.name} prepared fresh with carefully selected ingredients.`}
+                    </div>
+                </div>
 
                 <div className="card-body">
                     <h5 className="card-title">{props.foodItem.name}</h5>

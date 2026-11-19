@@ -1,0 +1,70 @@
+{
+  "chicken fried rice": {
+    "description": "Wok-fried rice with tender chicken, vegetables, and savory spices.",
+    "img": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80"
+  },
+  "veg fried rice": {
+    "description": "Fragrant rice stir-fried with crisp vegetables and a light, savory seasoning.",
+    "img": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80"
+  },
+  "fish biryani": {
+    "description": "Aromatic basmati rice layered with spiced fish, herbs, and caramelized onions.",
+    "img": "https://images.unsplash.com/photo-1579631542720-3a87824fff86?auto=format&fit=crop&w=800&q=80"
+  },
+  "chicken biryani": {
+    "description": "Aromatic basmati rice cooked with marinated chicken and warm biryani spices.",
+    "img": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80"
+  },
+  "veg biryani": {
+    "description": "Basmati rice cooked with mixed vegetables, herbs, and fragrant biryani spices.",
+    "img": "https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=800&q=80"
+  },
+  "prawns fried rice": {
+    "description": "Wok-fried rice tossed with juicy prawns, vegetables, and a savory seasoning.",
+    "img": "https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=800&q=80"
+  },
+  "chilli paneer": {
+    "description": "Crispy paneer and peppers tossed in a tangy, mildly spicy Indo-Chinese sauce.",
+    "img": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=80"
+  },
+  "paneer 65": {
+    "description": "Crispy paneer bites tossed with curry leaves and a bold, spicy seasoning.",
+    "img": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=80"
+  },
+  "chicken tikka": {
+    "description": "Yogurt-marinated chicken grilled with smoky spices until tender.",
+    "img": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80"
+  },
+  "paneer tikka": {
+    "description": "Paneer cubes marinated in yogurt and spices, then grilled with peppers.",
+    "img": "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=80"
+  },
+  "chicken cheese pizza": {
+    "description": "Oven-baked pizza topped with seasoned chicken, tomato sauce, and melted cheese.",
+    "img": "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=800&q=80"
+  },
+  "mix veg pizza": {
+    "description": "Cheesy pizza topped with tomato sauce and a colorful mix of vegetables.",
+    "img": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80"
+  },
+  "chana chilli": {
+    "description": "Chickpeas tossed with peppers in a zesty, spicy chilli sauce.",
+    "img": "https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format&fit=crop&w=800&q=80"
+  },
+  "greek pizza": {
+    "description": "Mediterranean-style pizza topped with tomatoes, peppers, olives, and herbs.",
+    "img": "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=800&q=80"
+  },
+  "chicken lollipop": {
+    "description": "Marinated chicken winglets fried until crisp and coated with a spicy glaze.",
+    "img": "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80"
+  },
+  "masala cold drinks": {
+    "description": "A chilled, fizzy drink with a tangy blend of Indian spices.",
+    "img": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80"
+  },
+  "blue heaven (mocktail)": {
+    "description": "A refreshing blue citrus mocktail with a sweet, sparkling finish.",
+    "img": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80"
+  }
+}

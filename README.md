@@ -111,3 +111,14 @@ npm run build
 ```
 
 The backend currently has no automated test suite.
+
+## Update the MongoDB food catalog
+
+The curated names, descriptions, and image URLs are stored in `frontend/src/data/foodCatalog.json`. To apply them to matching records in the MongoDB `food_items` collection, configure `backend/.env` and run:
+
+```bash
+cd backend
+npm run update:food-catalog
+```
+
+The script updates only each matching record's `description` and `img` fields. It reports catalog entries that do not match a database record.

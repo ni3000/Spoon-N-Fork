@@ -126,7 +126,7 @@
 // // ? <Link className='nav-link active fs-5 text-white' aria-current="page" to="/myOrder">My Orders</Link>
 // // : ""}
 
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ImSpoonKnife } from 'react-icons/im'
 import Modal from '../Modal';
@@ -136,12 +136,75 @@ import { useCart } from './ContextReducer';
 
 function Navbar() {
   const [cartView, setCartView] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [profileName, setProfileName] = useState('');
+  const profileMenuRef = useRef(null);
+  const firstName = profileName.trim().split(/\s+/)[0];
   let data = useCart()
 
   const navigate = useNavigate();
+
+  useEffect(() => {
+    let isCurrent = true;
+    const authToken = localStorage.getItem('authToken');
+
+    if (!authToken) {
+      setProfileName('');
+      return () => {
+        isCurrent = false;
+      };
+    }
+
+    const loadProfileName = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.REACT_APP_API_URL || 'http://localhost:5000'}/api/profile`,
+          { headers: { 'auth-token': authToken } }
+        );
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || 'Unable to load profile name');
+        }
+
+        if (isCurrent) setProfileName(result.user.name);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    loadProfileName();
+    return () => {
+      isCurrent = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!profileMenuOpen) return undefined;
+
+    const handlePointerDown = (event) => {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target)) {
+        setProfileMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setProfileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [profileMenuOpen]);
+
   const handleLogout = () => {
     localStorage.removeItem('authToken');
     localStorage.removeItem('userEmail');
+    setProfileMenuOpen(false);
     navigate("/loginUser");
   }
 
@@ -163,16 +226,6 @@ function Navbar() {
                 <Link className='nav-link active fs-4 fw-light text-white' aria-current="page" to="/">Home</Link>
               </li>
 
-              {(localStorage.getItem('authToken'))
-                ? <>
-                  <li className='nav-item'>
-                    <Link className='nav-link active fs-4 fw-light text-white' aria-current="page" to="/myOrders">Orders</Link>
-                  </li>
-                  <li className='nav-item'>
-                    <Link className='nav-link active fs-4 fw-light text-white' aria-current="page" to="/profile">Profile</Link>
-                  </li>
-                </>
-                : ""}
             </ul>
 
             {(!localStorage.getItem('authToken'))
@@ -182,15 +235,56 @@ function Navbar() {
                 <Link className='btn bg-white text-success mx-1' to='/createuser'>SignUp</Link>
               </div>
               :
-              <div>
-                <div className='btn bg-white text-success mx-2' onClick={() => setCartView(true)}>
-                  My Cart {" "}
-                  <Badge pill bg="danger">{data.length}</Badge>
+              <div className="d-flex align-items-center">
+                <button
+                  type="button"
+                  className='btn bg-white text-success mx-2'
+                  aria-label="Open cart"
+                  onClick={() => setCartView(true)}
+                >
+                  🛒
+                  {data.length > 0 && <Badge className="ms-2" pill bg="danger">{data.length}</Badge>}
+                </button>
+                <div className="dropdown" ref={profileMenuRef}>
+                  <button
+                    type="button"
+                    className="btn bg-white text-success mx-2 dropdown-toggle"
+                    aria-expanded={profileMenuOpen}
+                    aria-label={firstName ? `${firstName} profile menu` : 'Profile menu'}
+                    onClick={() => setProfileMenuOpen(!profileMenuOpen)}
+                  >
+                    👤{firstName && <span className="ms-2">{firstName}</span>}
+                  </button>
+                  {profileMenuOpen && (
+                    <ul className="dropdown-menu dropdown-menu-end show">
+                      <li>
+                        <Link
+                          className="dropdown-item"
+                          to="/profile"
+                          onClick={() => setProfileMenuOpen(false)}
+                        >
+                          View Profile
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          className="dropdown-item"
+                          to="/myOrders"
+                          onClick={() => setProfileMenuOpen(false)}
+                        >
+                          My Orders
+                        </Link>
+                      </li>
+                      <li><hr className="dropdown-divider" /></li>
+                      <li>
+                        <button className="dropdown-item text-danger" onClick={handleLogout}>
+                          Logout
+                        </button>
+                      </li>
+                    </ul>
+                  )}
                 </div>
                 {cartView ? <Modal onClose={() => setCartView(false)}><Cart /></Modal> : null}
-                <Link to="/">
-                  <div className='btn bg-white text-danger mx-2' onClick={handleLogout}>Logout</div>
-                </Link>
               </div>
             }
           </div>

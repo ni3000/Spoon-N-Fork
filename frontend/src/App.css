@@ -1,3 +1,23 @@
-/* *{
-    background-color: #2b5229;
-} */
+.food-card-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.food-card-description {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    color: #fff;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.78);
+    opacity: 0;
+    transition: opacity 180ms ease-in-out;
+}
+
+.food-card:hover .food-card-description,
+.food-card:focus-within .food-card-description {
+    opacity: 1;
+}

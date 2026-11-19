@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
@@ -8,8 +9,9 @@ const authHeaders = () => ({
 });
 
 export default function Profile() {
+    const [searchParams] = useSearchParams();
     const [profile, setProfile] = useState(null);
-    const [editing, setEditing] = useState(false);
+    const [editing, setEditing] = useState(searchParams.get('edit') === 'true');
     const [form, setForm] = useState({ name: '', location: '' });
     const [message, setMessage] = useState('');
 
