@@ -76,8 +76,8 @@ export default function Profile() {
     return (
         <div className="d-flex flex-column min-vh-100">
             <Navbar />
-            <div className="container flex-grow-1" style={{ marginTop: '120px', maxWidth: '700px' }}>
-                <div className="card shadow">
+            <div className="profile-page flex-grow-1">
+                <div className="card profile-card">
                     <div className="card-header bg-success text-white">
                         <h3 className="mb-0">My Profile</h3>
                     </div>

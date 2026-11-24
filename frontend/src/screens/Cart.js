@@ -1,13 +1,14 @@
 import React from 'react'
-import { RiDeleteBin2Line } from 'react-icons/ri'
 import { useCart, useDispatchCart } from '../components/ContextReducer';
 export default function Cart() {
-    let data = useCart();
-    let dispatch = useDispatchCart();
+    const data = useCart();
+    const dispatch = useDispatchCart();
     if (data.length === 0) {
         return (
-            <div>
-                <div className='m-5 w-100 text-center fs-3'>The Cart is Empty!</div>
+            <div className="cart-empty">
+                <div aria-hidden="true" style={{ fontSize: '2.5rem' }}>🛒</div>
+                <h2 className="cart-title mt-3">Your cart is empty</h2>
+                <p>Find something delicious and add it to your order.</p>
             </div>
         )
     }
@@ -42,54 +43,71 @@ export default function Cart() {
         }
     }
 
-    let totalPrice = data.reduce((total, food) => total + food.price, 0)
+    const totalPrice = data.reduce((total, food) => total + food.price, 0)
     return (
         <div>
 
-            {console.log(data)}
-
-            <div className='container m-auto mt-5 table-responsive table-responsive-sm table-responsive-md'>
-                <table className='table table-hover'>
-                    <thead className='text-success fs-4 fst-italic'>
+            <div className='cart-content'>
+                <h2 className="cart-title mb-3">Your cart</h2>
+                <div className="table-responsive">
+                <table className='table table-hover cart-table align-middle'>
+                    <thead>
                         <tr>
                             <th scope='col'>Sl. No</th>
                             <th scope='col'>Name</th>
                             <th scope='col'>Quantity</th>
                             <th scope='col'>Option</th>
                             <th scope='col'>Amount</th>
-                            <th scope='col'></th>
                         </tr>
                     </thead>
 
                     <tbody>
                         {data.map((food, index) => (
-                            <tr key={food._id || index}>
+                            <tr key={`${food.id}-${food.size || index}`}>
                                 <th scope='row'>{index + 1}</th>
                                 <td>{food.name}</td>
-                                <td>{food.qty}</td>
+                                <td>
+                                    <div className="cart-quantity-control">
+                                        <button
+                                            type="button"
+                                            className="cart-quantity-button"
+                                            aria-label={`Decrease ${food.name} quantity`}
+                                            onClick={() => dispatch({
+                                                type: "CHANGE_QUANTITY",
+                                                id: food.id,
+                                                size: food.size,
+                                                delta: -1
+                                            })}
+                                        >
+                                            −
+                                        </button>
+                                        <output aria-label={`${food.name} quantity`}>{food.qty}</output>
+                                        <button
+                                            type="button"
+                                            className="cart-quantity-button"
+                                            aria-label={`Increase ${food.name} quantity`}
+                                            onClick={() => dispatch({
+                                                type: "CHANGE_QUANTITY",
+                                                id: food.id,
+                                                size: food.size,
+                                                delta: 1
+                                            })}
+                                        >
+                                            +
+                                        </button>
+                                    </div>
+                                </td>
                                 <td>{food.size}</td>
                                 <td>{food.price}</td>
-                                <td>
-                                    <button type="button" className="btn p-0">
-                                        <RiDeleteBin2Line
-                                            onClick={() => dispatch({
-                                                type: "REMOVE",
-                                                index
-                                            })}
-                                        />
-                                    </button>
-                                </td>
                             </tr>
                         ))}
                     </tbody>
                 </table>
-
-                <div>
-                    <h1 className='fs-2 text-white fst-italic'> Total Price: ₹{totalPrice}/- </h1>
                 </div>
 
-                <div>
-                    <button className='btn bg-success mt-5' onClick={handleCheckOut}> Check Out </button>
+                <div className="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mt-4">
+                    <h2 className='cart-total mb-0'>Total: ₹{totalPrice}/-</h2>
+                    <button className='btn btn-success px-4 py-2' onClick={handleCheckOut}>Check out</button>
                 </div>
             </div>
         </div>

@@ -4,98 +4,79 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer'
 
 function Login() {
-    let navigate = useNavigate();
+    const navigate = useNavigate();
     const [credentials, setCredentials] = useState({ email: "", password: "" })
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        const response = await fetch(`${process.env.REACT_APP_API_URL || "http://localhost:5000"}/api/loginUser`,
-            {
-                method: 'POST',
-                headers: {
-                    'Content-Type': "application/json"
-                },
-                body: JSON.stringify({
-                    email: credentials.email, 
-                    password: credentials.password,
-                })
-            })
-        const json = await response.json()
-        console.log(json)
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+        const response = await fetch(`${process.env.REACT_APP_API_URL || "http://localhost:5000"}/api/loginUser`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': "application/json"
+            },
+            body: JSON.stringify(credentials)
+        })
+        const result = await response.json()
 
-        if (!json.success) {
-            alert("Enter Valid credentials");
+        if (!result.success) {
+            alert("Enter valid credentials");
+            return;
         }
-        if (json.success) {
-            localStorage.setItem("authToken", json.authToken);
-            console.log(localStorage.getItem("authToken"));
-            navigate("/");
-        }
+
+        localStorage.setItem("authToken", result.authToken);
+        navigate("/");
     }
 
-    const onChange = (e) => {
-        setCredentials({ ...credentials, [e.target.name]: e.target.value })
+    const onChange = (event) => {
+        setCredentials({ ...credentials, [event.target.name]: event.target.value })
     }
 
     return (
-        <>
-            <div style={{ backgroundImage: 'url("https://images.pexels.com/photos/326278/pexels-photo-326278.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1")', height: '100vh', backgroundSize: 'cover' }}>
-                <div>
-                    <Navbar />
-                </div>
-                <div className='container'>
-                    <form className='w-25 m-auto mt-5 border bg-dark border rounded' onSubmit={handleSubmit}>
-                        <div className="m-3">
-                            <label htmlFor="exampleInputEmail1" className="form-label">Email address</label>
-                            <input type="email" className="form-control" name='email' value={credentials.email} onChange={onChange} aria-describedby="emailHelp" />
-                            <div id="emailHelp" className="form-text">We'll never share your email with anyone.</div>
-                        </div>
-                        <div className="m-3">
-                            <label htmlFor="exampleInputPassword1" className="form-label">Password</label>
-                            <input type="password" className="form-control" value={credentials.password} onChange={onChange} name='password' />
-                        </div>
-                        <div className='text-center'>
-                            <button type="submit" className="m-3 btn btn-success text-white">Login</button>
-                            <Link to="/createuser" className="m-3 mx-1 btn btn-danger">New User</Link>
-                        </div>
+        <div className="auth-page">
+            <Navbar />
+            <main className="auth-main">
+                <form className="auth-card" onSubmit={handleSubmit}>
+                    <h1 className="auth-title">Welcome back</h1>
+                    <p className="auth-subtitle">Sign in to pick up where your appetite left off.</p>
 
-                    </form>
+                    <div className="mb-3">
+                        <label htmlFor="login-email" className="form-label">Email address</label>
+                        <input
+                            id="login-email"
+                            type="email"
+                            className="form-control"
+                            name="email"
+                            autoComplete="email"
+                            value={credentials.email}
+                            onChange={onChange}
+                            required
+                        />
+                    </div>
+                    <div className="mb-4">
+                        <label htmlFor="login-password" className="form-label">Password</label>
+                        <input
+                            id="login-password"
+                            type="password"
+                            className="form-control"
+                            name="password"
+                            autoComplete="current-password"
+                            value={credentials.password}
+                            onChange={onChange}
+                            required
+                        />
+                    </div>
 
-                </div>
-            </div>
-            {/* */}
+                    <div className="d-grid gap-3">
+                        <button type="submit" className="btn btn-success">Log in</button>
+                        <p className="auth-switch">
+                            New to Spoon N Fork? <Link to="/createuser">Create an account</Link>
+                        </p>
+                    </div>
+                </form>
+            </main>
             <Footer />
-        </>
+        </div>
     )
 }
 
 export default Login
-
-
-
- /* <div className='container w-75'>
-                <form onSubmit={handleSubmit}>
-                    <div className="mb-3">
-                        <label htmlFor="exampleInputEmail1">Email address</label>
-                        <input type="email" className="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="enter email"
-                            name='email'
-                            value={credentials.email}
-                            onChange={onChange} />
-                    </div>
-                    <div className="mb-3">
-                        <label htmlFor="exampleInputPassword1">Password</label>
-                        <input type="password" className="form-control" id="exampleInputPassword1" placeholder="password"
-                            name='password'
-                            value={credentials.password}
-                            onChange={onChange} />
-                    </div>
-
-                    <button type="submit" className="m-3 btn btn-success">Login</button>
-                    <Link to="/createuser">
-                        <button className='m-3 btn btn-danger'>I'm a new User</button>
-                    </Link>
-                    <Link to="/">
-                        <button className='m-3 btn btn-secondary'>Home</button>
-                    </Link>
-                </form>
-            </div> */

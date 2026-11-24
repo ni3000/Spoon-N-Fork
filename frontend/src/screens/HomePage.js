@@ -142,11 +142,18 @@ function HomePage() {
         <div className='d-flex flex-column min-vh-100'>
             <Navbar />
 
-            <div id="carouselExampleFade" className="flex-grow-1 carousel slide carousel-fade" data-bs-ride="carousel">
-                <div className="carousel-caption" style={{ zIndex: "10" }}>
-                    <div className="d-flex flex-column align-items-center">
-                        <h2 className="text-white fw-bold mb-3">Discover Delicious Food</h2>
-                        <form className="d-flex gap-2 w-75" role="search" onSubmit={recordSearch}>
+            <section className="food-hero">
+                <img
+                    src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                    className="food-hero-image"
+                    alt=""
+                />
+                <div className="food-hero-content">
+                    <span className="food-hero-eyebrow">Freshly prepared, made for sharing</span>
+                    <h1 className="food-hero-title">Good food,<br /><span>good mood.</span></h1>
+                    <p className="food-hero-subtitle">Find your next favorite from our kitchen. Made fresh and delivered with care.</p>
+                    <div className="d-flex flex-column align-items-start">
+                        <form className="food-search-form d-flex gap-2" role="search" onSubmit={recordSearch}>
                             <input
                                 className="form-control"
                                 type="search"
@@ -165,13 +172,13 @@ function HomePage() {
                         </form>
 
                         {recentSearches.length > 0 && (
-                            <div className="d-flex flex-wrap justify-content-center align-items-center gap-2 mt-3">
-                                <span className="text-white">Recent:</span>
+                            <div className="recent-searches d-flex flex-wrap align-items-center gap-2">
+                                <span className="recent-searches-label">Recent:</span>
                                 {recentSearches.map((recentSearch) => (
                                     <button
                                         key={recentSearch}
                                         type="button"
-                                        className="btn btn-sm btn-outline-light"
+                                        className="btn btn-sm btn-outline-light recent-search-button"
                                         onClick={() => setSearch(recentSearch)}
                                     >
                                         {recentSearch}
@@ -188,34 +195,21 @@ function HomePage() {
                         )}
                     </div>
                 </div>
+            </section>
 
-                <div className="carousel-inner">
-                    <div className="carousel-item active">
-                        <img
-                            src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                            className="d-block w-100"
-                            style={{ height: "400px", objectFit: "cover", filter: "brightness(50%)" }}
-                            alt="Restaurant dining table"
-                        />
-                    </div>
+            <main className="menu-main">
+            <div className='container'>
+                <div className="menu-intro">
+                    <span className="food-hero-eyebrow">Made fresh for you</span>
+                    <h2>Explore the menu</h2>
                 </div>
-
-                <button className="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev" aria-label="Previous slide">
-                    <span className="carousel-control-prev-icon"></span>
-                </button>
-                <button className="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next" aria-label="Next slide">
-                    <span className="carousel-control-next-icon"></span>
-                </button>
-            </div>
-
-            <div className='container mt-4'>
                 {foodCat.length > 0 && (
-                    <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-                        <div className="d-flex flex-wrap align-items-center gap-2" aria-label="Filter menu by category">
-                            <span className="fw-bold">Categories:</span>
+                    <div className="menu-toolbar">
+                        <div className="category-filters" aria-label="Filter menu by category">
+                            <span className="category-filter-label">Browse:</span>
                             <button
                                 type="button"
-                                className={`btn btn-sm ${selectedCategories.length === 0 ? 'btn-success' : 'btn-outline-success'}`}
+                                className={`btn btn-sm category-filter-button ${selectedCategories.length === 0 ? 'btn-success' : 'btn-outline-success'}`}
                                 aria-pressed={selectedCategories.length === 0}
                                 onClick={() => setSelectedCategories([])}
                             >
@@ -225,7 +219,7 @@ function HomePage() {
                                 <button
                                     key={category._id || category.CategoryName}
                                     type="button"
-                                    className={`btn btn-sm ${selectedCategories.includes(category.CategoryName) ? 'btn-success' : 'btn-outline-success'}`}
+                                    className={`btn btn-sm category-filter-button ${selectedCategories.includes(category.CategoryName) ? 'btn-success' : 'btn-outline-success'}`}
                                     aria-pressed={selectedCategories.includes(category.CategoryName)}
                                     onClick={() => toggleCategory(category.CategoryName)}
                                 >
@@ -234,8 +228,8 @@ function HomePage() {
                             ))}
                         </div>
 
-                        <div className="d-flex align-items-center gap-2">
-                            <label htmlFor="food-sort" className="form-label mb-0">Sort by:</label>
+                        <div className="menu-sort">
+                            <label htmlFor="food-sort" className="sort-label">Sort by</label>
                             <select
                                 id="food-sort"
                                 className="form-select"
@@ -263,17 +257,18 @@ function HomePage() {
                         if (categoryItems.length === 0) return null
 
                         return (
-                            <div className='row mb-3' key={category._id || category.CategoryName}>
-                                <div className='fs-3 m-3 text-success fw-bold fst-italic'>
+                            <section className='menu-category-section' key={category._id || category.CategoryName}>
+                                <h2 className='menu-category-heading'>
                                     {category.CategoryName}
+                                </h2>
+                                <div className="row g-4">
+                                    {categoryItems.map((item) => (
+                                        <div key={item._id} className='col-12 col-sm-6 col-lg-4 col-xl-3'>
+                                            <Card foodItem={item} options={item.options?.[0] || {}} />
+                                        </div>
+                                    ))}
                                 </div>
-                                <hr />
-                                {categoryItems.map((item) => (
-                                    <div key={item._id} className='col-12 col-md-6 col-lg-3'>
-                                        <Card foodItem={item} options={item.options?.[0] || {}} />
-                                    </div>
-                                ))}
-                            </div>
+                            </section>
                         )
                     })
                 )}
@@ -281,15 +276,15 @@ function HomePage() {
                 {!loading && !loadError && sortedFood.length > 0 && !showCategorySections && (
                     <div className='row'>
                         {sortedFood.map((item) => (
-                            <div key={item._id} className='col-12 col-md-6 col-lg-3'>
+                            <div key={item._id} className='col-12 col-sm-6 col-lg-4 col-xl-3 mb-4'>
                                 <Card foodItem={item} options={item.options?.[0] || {}} />
                             </div>
                         ))}
                     </div>
                 )}
             </div>
+            </main>
 
-            <hr />
             <Footer />
         </div>
     )

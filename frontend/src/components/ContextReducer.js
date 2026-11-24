@@ -9,26 +9,38 @@ const reducer = (state, action) => {
             return [...state, {
                 id: action.id, name: action.name, qty: Number(action.qty), size: action.size, price: Number(action.price), img: action.img
             }];
-        case "REMOVE":
-            let newArr = [...state]
-            newArr.splice(action.index, 1)
-            return newArr;
         case "DROP":
             let empArray = []
             return empArray
         case "UPDATE":
-            let arr = [...state]
-            arr.find((food, index) => {
-                if (food.id === action.id) {
-                    arr[index] = {
+            return state.map((food) => {
+                if (food.id === action.id && food.size === action.size) {
+                    return {
                         ...food,
                         qty: Number(action.qty) + food.qty,
                         price: Number(action.price) + food.price
-                    }
+                    };
                 }
-                return arr
+                return food;
             })
-            return arr
+        case "CHANGE_QUANTITY":
+            return state.flatMap((food) => {
+                if (food.id !== action.id || food.size !== action.size) {
+                    return [food];
+                }
+
+                const qty = food.qty + Number(action.delta);
+                if (qty <= 0) {
+                    return [];
+                }
+
+                const unitPrice = food.price / food.qty;
+                return [{
+                    ...food,
+                    qty,
+                    price: unitPrice * qty
+                }];
+            });
         default:
             console.error("Error in reducer ")
             return state

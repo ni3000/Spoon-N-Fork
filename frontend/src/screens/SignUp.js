@@ -6,8 +6,8 @@ import Footer from '../components/Footer';
 function SignUp() {
     const [credentials, setCredentials] = useState({ name: "", email: "", password: "", geolocation: "" })
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+    const handleSubmit = async (event) => {
+        event.preventDefault();
         const response = await fetch(`${process.env.REACT_APP_API_URL || "http://localhost:5000"}/api/createuser`, {
             method: 'POST',
             headers: {
@@ -20,73 +20,97 @@ function SignUp() {
                 location: credentials.geolocation
             })
         })
-        const json = await response.json()
-        console.log(json)
+        const result = await response.json()
 
-        if (!json.success) {
+        if (!result.success) {
             alert("Failed to create user")
+            return;
         }
-        else {
-            alert("User created successfully")
 
-        }
+        alert("Account created. You can now log in.")
     }
 
-    const onChange = (e) => {
-        setCredentials({ ...credentials, [e.target.name]: e.target.value })
+    const onChange = (event) => {
+        setCredentials({ ...credentials, [event.target.name]: event.target.value })
     }
 
     return (
-        <>
+        <div className="auth-page">
+            <Navbar />
+            <main className="auth-main">
+                <form className="auth-card" onSubmit={handleSubmit}>
+                    <h1 className="auth-title">Create your account</h1>
+                    <p className="auth-subtitle">A few details and your next favorite meal is just a click away.</p>
 
-            <div style={{ backgroundImage: 'url("https://images.pexels.com/photos/1565982/pexels-photo-1565982.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1")', backgroundSize: 'cover', height: '100vh' }}>
-                <Navbar />
-                <div className='container'>
-                    <form className='w-50 mt-5 m-auto bg-dark border-success rounded' onSubmit={handleSubmit}>
-                        <div className='bg-success rounded'><h1 className='text-center text-white'>Register Here</h1></div>
-                        <div className="mb-3 container mt-3">
-                            <label htmlFor="name" >Name:</label>
-                            <input type="text" className="form-control" placeholder="enter name"
-                                name='name'
-                                value={credentials.name}
-                                onChange={onChange} />
-                        </div>
-                        <div className="mb-3 container">
-                            <label htmlFor="exampleInputEmail1">Email address:</label>
-                            <input type="email" className="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="enter email"
-                                name='email'
-                                value={credentials.email}
-                                onChange={onChange} />
-                        </div>
-                        <div className="mb-3 container">
-                            <label htmlFor="exampleInputPassword1">Password:</label>
-                            <input type="password" className="form-control" id="exampleInputPassword1" placeholder="password"
-                                name='password'
-                                value={credentials.password}
-                                onChange={onChange} />
-                        </div>
-                        <div className="mb-3 container">
-                            <label htmlFor="exampleInputPassword1">Address:</label>
-                            <input type="address" className="form-control" placeholder="address"
-                                name='geolocation'
-                                value={credentials.geolocation}
-                                onChange={onChange} />
-                        </div>
+                    <div className="mb-3">
+                        <label htmlFor="signup-name" className="form-label">Name</label>
+                        <input
+                            id="signup-name"
+                            type="text"
+                            className="form-control"
+                            placeholder="Your name"
+                            name="name"
+                            autoComplete="name"
+                            minLength={5}
+                            value={credentials.name}
+                            onChange={onChange}
+                            required
+                        />
+                    </div>
+                    <div className="mb-3">
+                        <label htmlFor="signup-email" className="form-label">Email address</label>
+                        <input
+                            id="signup-email"
+                            type="email"
+                            className="form-control"
+                            placeholder="you@example.com"
+                            name="email"
+                            autoComplete="email"
+                            value={credentials.email}
+                            onChange={onChange}
+                            required
+                        />
+                    </div>
+                    <div className="mb-3">
+                        <label htmlFor="signup-password" className="form-label">Password</label>
+                        <input
+                            id="signup-password"
+                            type="password"
+                            className="form-control"
+                            placeholder="At least 5 characters"
+                            name="password"
+                            autoComplete="new-password"
+                            minLength={5}
+                            value={credentials.password}
+                            onChange={onChange}
+                            required
+                        />
+                    </div>
+                    <div className="mb-4">
+                        <label htmlFor="signup-address" className="form-label">Delivery address</label>
+                        <input
+                            id="signup-address"
+                            type="text"
+                            className="form-control"
+                            placeholder="Street, city"
+                            name="geolocation"
+                            autoComplete="street-address"
+                            value={credentials.geolocation}
+                            onChange={onChange}
+                            required
+                        />
+                    </div>
 
-                        <div className='text-center'>
-                            <button type="submit" className="m-3 btn btn-success text-white">Sign Up</button>
-
-                            <Link to="/loginUser">
-                                <button className='m-3 btn btn-danger'>Already a User</button>
-                            </Link>
-                        </div>
-
-                    </form>
-                </div>
-
-            </div>
+                    <div className="d-grid gap-3">
+                        <button type="submit" className="btn btn-success">Create account</button>
+                        <p className="auth-switch">
+                            Already have an account? <Link to="/loginUser">Log in</Link>
+                        </p>
+                    </div>
+                </form>
+            </main>
             <Footer />
-        </>
+        </div>
     )
 }
 

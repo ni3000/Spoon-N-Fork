@@ -209,7 +209,8 @@ export default function MyOrders() {
         <>
             <div className="d-flex flex-column min-vh-100">
                 <Navbar />
-                <div className='container flex-grow-1'>
+                <main className='order-page flex-grow-1'>
+                    <h1 className="page-title">Your orders</h1>
                     <div className='row'>
 
                         {orderData.length > 0 ? (
@@ -222,14 +223,14 @@ export default function MyOrders() {
                                 )
 
                                 return (
-                                    <div key={index} className="w-100">
+                                    <section key={index} className="w-100 mb-5">
 
                                         {/* Header */}
-                                        <div className='m-auto mt-5 w-100'>
+                                        <div className='m-auto mb-4 w-100'>
                                             <div className='d-flex justify-content-between align-items-center'>
 
                                                 <div>
-                                                    <h4 className='text-success fw-bold'>
+                                                    <h4 className='text-success fw-bold mb-1'>
                                                         Order Placed: {timeAgo(order.orderDate)}
                                                     </h4>
 
@@ -245,7 +246,7 @@ export default function MyOrders() {
                                                     </div>
                                                 </div>
 
-                                                <h4 className='text-white bg-success px-3 py-2 rounded'>
+                                                <h4 className='order-total bg-light px-3 py-2 rounded mb-0'>
                                                     Total: ₹{orderTotal}/-
                                                 </h4>
                                             </div>
@@ -254,15 +255,15 @@ export default function MyOrders() {
                                         </div>
 
                                         {/* Items */}
-                                        <div className="row">
+                                        <div className="row g-4">
                                             {order.items.map((item, i) => (
-                                                <div key={i} className='col-12 col-md-6 col-lg-3'>
-                                                    <div className="card mt-3" style={{ width: "16rem", maxHeight: "360px" }}>
+                                                <div key={`${item.name}-${i}`} className='col-12 col-sm-6 col-lg-4 col-xl-3'>
+                                                    <div className="card order-card h-100">
                                                         <img
                                                             src={item.img}
                                                             className="card-img-top"
                                                             alt={item.name}
-                                                            style={{ height: "120px", objectFit: "cover" }}
+                                                            style={{ height: "170px", objectFit: "cover" }}
                                                         />
                                                         <div className="card-body">
                                                             <h5 className="card-title">{item.name}</h5>
@@ -281,20 +282,20 @@ export default function MyOrders() {
                                             ))}
                                         </div>
 
-                                    </div>
+                                    </section>
                                 )
                             })
 
                         ) : (
 
-                            <div className='m-5 w-100 text-center fs-3'>
+                            <div className='order-empty-state w-100 text-center'>
                                 No orders found!
                             </div>
 
                         )}
 
                     </div>
-                </div>
+                </main>
                 <hr />
                 <Footer />
             </div>
